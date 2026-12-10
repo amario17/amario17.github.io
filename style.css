@@ -5,29 +5,29 @@
 ══════════════════════════════════════════════════════ */
 :root {
   /* Backgrounds — light, matching reference site */
-  --bg-base:        #faf7f2;   /* page background (off-white test; was #ffffff) */
-  --bg-surface:     #faf7f2;   /* cards, panels (off-white test; was #ffffff) */
+  --bg-base:        #f6f8fb;   /* page background (off-white test; was #ffffff) */
+  --bg-surface:     #f6f8fb;   /* cards, panels (off-white test; was #ffffff) */
   --bg-surface-2:   #f4f4f5;   /* slightly lifted surface */
   --bg-surface-3:   #e9e9eb;   /* hover / sidebar */
 
   /* Borders */
-  --border:         rgba(107,44,31,0.12);
-  --border-mid:     rgba(107,44,31,0.22);
+  --border:         rgba(31,58,95,0.12);
+  --border-mid:     rgba(31,58,95,0.22);
 
   /* Text */
-  --text-primary:   #2a1c16;
-  --text-secondary: #4a352d;
-  --text-muted:     #6e5a52;
+  --text-primary:   #1c2430;
+  --text-secondary: #3a4656;
+  --text-muted:     #5f6b7a;
 
   /* Brand colours — deep teal/green, as in the navbar reference */
-  --sky:            #8b3a2a;
-  --sky-light:      #c9612f;
-  --sky-pale:       rgba(139,58,42,0.10);
-  --accent:         #6b2c1f;
-  --accent-soft:    rgba(107,44,31,0.10);
-  --accent2:        #0b6e57;
-  --accent2-soft:   rgba(11,110,87,0.12);
-  --navy:           #6b2c1f;   /* kept for footer compat */
+  --sky:            #2f5a8a;
+  --sky-light:      #5f86ad;
+  --sky-pale:       rgba(47,90,138,0.10);
+  --accent:         #1f3a5f;
+  --accent-soft:    rgba(31,58,95,0.10);
+  --accent2:        #2f6f8f;
+  --accent2-soft:   rgba(47,111,143,0.12);
+  --navy:           #1f3a5f;   /* kept for footer compat */
 
   /* Typography */
 --font-display: 'Fraunces', ui-serif, Georgia, serif;
@@ -103,7 +103,7 @@ li a,
 .item-card p a {
   color: var(--accent2);
   text-decoration: underline;
-  text-decoration-color: rgba(11,110,87,0.4);
+  text-decoration-color: rgba(47,111,143,0.4);
   text-underline-offset: 3px;
   font-weight: 700;
   transition: color var(--transition), text-decoration-color var(--transition);
@@ -139,7 +139,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 14px rgba(107,44,31,0.18);
+  box-shadow: 0 2px 14px rgba(31,58,95,0.18);
   animation: slideDown 0.5s ease both;
 }
 
@@ -442,20 +442,20 @@ section ul li {
   font-weight: 700;
   color: var(--sky);
   background: var(--sky-pale);
-  border: 1px solid rgba(139,58,42,0.22);
+  border: 1px solid rgba(47,90,138,0.22);
   padding: 0.22rem 0.7rem;
   border-radius: 99px;
   letter-spacing: 0.02em;
   transition: background var(--transition), transform var(--transition);
 }
-.tag:hover { background: rgba(139,58,42,0.18); transform: translateY(-1px); }
+.tag:hover { background: rgba(47,90,138,0.18); transform: translateY(-1px); }
 
 .tag.accent {
   color: var(--accent2);
   background: var(--accent2-soft);
-  border-color: rgba(11,110,87,0.25);
+  border-color: rgba(47,111,143,0.25);
 }
-.tag.accent:hover { background: rgba(11,110,87,0.2); }
+.tag.accent:hover { background: rgba(47,111,143,0.2); }
 
 .tag-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
 
@@ -1047,8 +1047,8 @@ section ul li {
   transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
 }
 .contact-item:hover {
-  border-color: rgba(139,58,42,0.4);
-  box-shadow: 0 0 0 3px rgba(139,58,42,0.08);
+  border-color: rgba(47,90,138,0.4);
+  box-shadow: 0 0 0 3px rgba(47,90,138,0.08);
   transform: translateY(-2px);
 }
 
@@ -1182,7 +1182,7 @@ footer {
 
 .hero-social-btn:hover {
   color: var(--sky);
-  border-color: rgba(139,58,42,0.4);
+  border-color: rgba(47,90,138,0.4);
   transform: translateY(-2px);
 }
 
@@ -1397,7 +1397,7 @@ footer {
   width: 0.375rem;
   height: 0.375rem;
   border-radius: 50%;
-  background: rgba(107,44,31,0.25);
+  background: rgba(31,58,95,0.25);
   transition: background 0.3s, transform 0.3s;
 }
 
@@ -1512,7 +1512,7 @@ footer {
 /* Journal of the paper behind a model script (same look as .pub-journal-badge) */
 .tool-journal {
   display: inline-block;
-  background: var(--accent-soft, rgba(139,58,42,0.10));
+  background: var(--accent-soft, rgba(47,90,138,0.10));
   color: var(--accent);
   font-weight: 700;
   font-size: 0.74rem;
@@ -1600,7 +1600,7 @@ footer {
 .tool-link-btn:hover { background: var(--accent2-soft); color: var(--accent2); }
 
 .tool-details pre {
-  background: #2a1c16;
+  background: #1c2430;
   color: #ead9d2;
   border-radius: var(--radius-sm);
   padding: 1rem 1.1rem;

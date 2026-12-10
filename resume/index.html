@@ -20,15 +20,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --wine: #6b2c1f;
-    --wine-2: #8b3a2a;
-    --teal: #0b6e57;
-    --text: #2a1c16;
-    --text-2: #4a352d;
-    --muted: #6e5a52;
-    --border: rgba(107,44,31,0.14);
+    --wine: #1f3a5f;
+    --wine-2: #2f5a8a;
+    --teal: #2f6f8f;
+    --text: #1c2430;
+    --text-2: #3a4656;
+    --muted: #5f6b7a;
+    --border: rgba(31,58,95,0.14);
     --paper: #ffffff;
-    --bg: #efebe6;
+    --bg: #eef1f5;
     --display: 'Fraunces', Georgia, serif;
     --body: ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
   }
@@ -146,6 +146,9 @@
   /* Header details */
   .cv-role { margin-bottom: 0.05rem; }
   .cv-inst { font-size: 0.86rem; color: var(--muted); margin-bottom: 0.35rem; }
+  .cv-inst { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; }
+  .cv-inst .flag { width: 1.15rem; height: auto; flex: 0 0 auto; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); border-radius: 2px; }
+  .inst-sep { color: var(--border); color: #b8c2cf; margin: 0 0.2rem; }
   .cv-license { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--text-2); margin-bottom: 0.45rem; }
   .cv-license .flag { width: 1.15rem; height: auto; flex: 0 0 auto; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); border-radius: 2px; }
   .cv-contact a, .cv-contact span { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--text-2); text-decoration: none; }
@@ -153,7 +156,7 @@
   .cv-contact .ci { width: 0.85rem; height: 0.85rem; fill: var(--wine-2); flex: 0 0 auto; }
 
   /* Experience highlighted like projects and publications */
-  .job { padding-left: 0.7rem; border-left: 3px solid #3d5a80; margin-bottom: 0.8rem; }
+  .job { padding-left: 0.7rem; border-left: 3px solid #5f86ad; margin-bottom: 0.8rem; }
   .cv .job-title { font-family: var(--display); font-size: 0.98rem; font-weight: 600; color: var(--text); }
 
   /* Keep blocks whole when printing */
@@ -165,7 +168,7 @@
   }
 
   /* R package / software names */
-  .cv code.pkg { font-family: 'Fira Code', Consolas, 'Courier New', monospace; font-size: 0.86em; font-style: normal; color: var(--wine); background: rgba(107,44,31,0.07); border: 1px solid rgba(107,44,31,0.12); border-radius: 4px; padding: 0 0.28em; white-space: nowrap; }
+  .cv code.pkg { font-family: 'Fira Code', Consolas, 'Courier New', monospace; font-size: 0.86em; font-style: normal; color: var(--wine); background: rgba(31,58,95,0.07); border: 1px solid rgba(31,58,95,0.12); border-radius: 4px; padding: 0 0.28em; white-space: nowrap; }
 
   .side-item .year-note { font-weight: 600; font-size: 0.66rem; color: var(--muted); }
 
@@ -236,7 +239,7 @@
       @bottom-right {
         content: counter(page);
         font: 700 8pt 'Segoe UI', sans-serif; color: #fff;
-        background: #6b2c1f; border-radius: 50%;
+        background: #1f3a5f; border-radius: 50%;
         width: 6.5mm; height: 6.5mm; margin: 0 0 5mm auto;
         text-align: center; vertical-align: middle;
       }
@@ -290,6 +293,11 @@
 
   /* Education: same row height for every entry, with or without the (expected) note */
   .side-item.edu { min-height: 0; }
+  .side-item.edu .title { white-space: nowrap; }
+  .kw-list { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.2rem 0 0.4rem; }
+  .kw { flex: 1 1 auto; text-align: center; font-size: 0.74rem; font-weight: 600; color: var(--wine); border: 1px solid var(--border); border-radius: 999px; padding: 0.12rem 0.4rem; }
+  .cv-footer { margin-top: 0.9rem; padding-top: 0.45rem; border-top: 1px solid #d5dbe3; font-size: 0.72rem; color: #8a94a3; text-align: center; }
+  .edu-inst { font-size: 0.74rem; font-weight: 400; color: var(--muted); }
   .cv .edu-note { font-size: 0.66rem; line-height: 1.2; color: var(--muted); margin: -0.1rem 0 0; padding-left: 7.3rem; }
   /* Published page */
   .cv-actions { max-width: 210mm; margin: 1rem auto 0; display: flex; justify-content: space-between; gap: 1rem; }
@@ -318,12 +326,12 @@
     .keep-block { break-inside: avoid; page-break-inside: avoid; }
     .cv { zoom: 0.92; }   /* print scale */
     /* Vertical rhythm: gaps scaled by SP so the content fills both pages evenly */
-    .cv h2 { margin-top: calc(0.8rem * 2.2); margin-bottom: calc(0.4rem * 2.2); }
-    .cv .job, .cv .pub-item { margin-bottom: calc(0.45rem * 2.2); }
-    .cv .side-item { margin-bottom: calc(0.3rem * 2.2); }
-    .cv .job ul { margin-top: calc(0.15rem * 2.2); }
-    .cv li { margin-bottom: calc(0.05rem * 2.2); }
-    .cv .wg-intro { margin-bottom: calc(0.7rem * 2.2); }
+    .cv h2 { margin-top: calc(0.8rem * 1.5); margin-bottom: calc(0.4rem * 1.5); }
+    .cv .job, .cv .pub-item { margin-bottom: calc(0.45rem * 1.5); }
+    .cv .side-item { margin-bottom: calc(0.3rem * 1.5); }
+    .cv .job ul { margin-top: calc(0.15rem * 1.5); }
+    .cv li { margin-bottom: calc(0.05rem * 1.5); }
+    .cv .wg-intro { margin-bottom: calc(0.7rem * 1.5); }
   }
 </style>
 </head>
@@ -338,8 +346,7 @@
     <div>
       <h1>João Marcos Amario de Sousa</h1>
       <div class="cv-role">Ph.D. Candidate in Genetics and Plant Breeding</div>
-      <div class="cv-inst">Federal University of Viçosa (UFV)</div>
-      <div class="cv-license"><svg class="flag" viewBox="0 0 20 14" aria-label="Brasil" role="img"><rect width="20" height="14" rx="1.5" fill="#009c3b"/><path d="M10 1.6 18.4 7 10 12.4 1.6 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/></svg><span>Brazilian driver's license, category AD</span></div>
+      <div class="cv-inst"><svg class="flag" viewBox="0 0 20 14" aria-label="Brasil" role="img"><rect width="20" height="14" rx="1.5" fill="#009c3b"/><path d="M10 1.6 18.4 7 10 12.4 1.6 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/></svg><span>Federal University of Viçosa (UFV)</span><span class="inst-sep">|</span><svg class="flag" viewBox="0 0 20 14" aria-label="USA" role="img"><rect width="20" height="14" rx="1.5" fill="#fff"/><rect y="0.000" width="20" height="1.077" fill="#b22234"/><rect y="2.154" width="20" height="1.077" fill="#b22234"/><rect y="4.308" width="20" height="1.077" fill="#b22234"/><rect y="6.462" width="20" height="1.077" fill="#b22234"/><rect y="8.615" width="20" height="1.077" fill="#b22234"/><rect y="10.769" width="20" height="1.077" fill="#b22234"/><rect y="12.923" width="20" height="1.077" fill="#b22234"/><rect width="8.4" height="7.538" fill="#3c3b6e"/><circle cx="1.20" cy="1.00" r="0.32" fill="#fff"/><circle cx="2.80" cy="1.00" r="0.32" fill="#fff"/><circle cx="4.40" cy="1.00" r="0.32" fill="#fff"/><circle cx="6.00" cy="1.00" r="0.32" fill="#fff"/><circle cx="7.60" cy="1.00" r="0.32" fill="#fff"/><circle cx="1.20" cy="2.40" r="0.32" fill="#fff"/><circle cx="2.80" cy="2.40" r="0.32" fill="#fff"/><circle cx="4.40" cy="2.40" r="0.32" fill="#fff"/><circle cx="6.00" cy="2.40" r="0.32" fill="#fff"/><circle cx="7.60" cy="2.40" r="0.32" fill="#fff"/><circle cx="1.20" cy="3.80" r="0.32" fill="#fff"/><circle cx="2.80" cy="3.80" r="0.32" fill="#fff"/><circle cx="4.40" cy="3.80" r="0.32" fill="#fff"/><circle cx="6.00" cy="3.80" r="0.32" fill="#fff"/><circle cx="7.60" cy="3.80" r="0.32" fill="#fff"/><circle cx="1.20" cy="5.20" r="0.32" fill="#fff"/><circle cx="2.80" cy="5.20" r="0.32" fill="#fff"/><circle cx="4.40" cy="5.20" r="0.32" fill="#fff"/><circle cx="6.00" cy="5.20" r="0.32" fill="#fff"/><circle cx="7.60" cy="5.20" r="0.32" fill="#fff"/><circle cx="1.20" cy="6.60" r="0.32" fill="#fff"/><circle cx="2.80" cy="6.60" r="0.32" fill="#fff"/><circle cx="4.40" cy="6.60" r="0.32" fill="#fff"/><circle cx="6.00" cy="6.60" r="0.32" fill="#fff"/><circle cx="7.60" cy="6.60" r="0.32" fill="#fff"/></svg><span>Visiting Scholar, University of Illinois Urbana-Champaign</span></div>
       <div class="cv-contact">
         <a href="mailto:joao.m.sousa@ufv.br"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>Email</a>
         <a href="https://www.linkedin.com/in/jo%C3%A3o-marcos-amario-6143ba265/" target="_blank" rel="noopener"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
@@ -350,27 +357,35 @@
     </div>
   </div>
 
+<section class="cv-sec">
+      <h2>Profile</h2>
+      <p>Quantitative geneticist working on plant breeding with mixed models, genomic selection and genotype-by-environment interaction in <b>soybean</b>, <b>maize</b>, <b>wheat</b> and <b>sorghum</b>. I have experience in managing and analyzing large multi-environment datasets, combining molecular marker, phenotypic and environmental data to support selection, cultivar recommendation and the definition of target environments. My current research focuses on predicting genotype performance in untested and future environments and on quantifying the uncertainty of these predictions. I develop these methods in R and share them openly in qgtools, a collection of R functions for multi-environment analyses.</p>
+
+</section>
+<section class="cv-sec">
+      <h2>Core Skills</h2>
+      <div class="kw-list">
+        <span class="kw">Quantitative Genetics</span><span class="kw">Plant Breeding</span><span class="kw">Genomic Selection</span><span class="kw">Molecular Markers</span><span class="kw">Data Analysis</span><span class="kw">Statistical Computing in R</span><span class="kw">Results Interpretation</span><span class="kw">Strategic Thinking</span><span class="kw">Team Leadership</span><span class="kw">Communication</span>
+      </div>
+
+</section>
 <section class="cv-sec keep">
       <h2>Education</h2>
       <div class="side-item edu">
         <div class="year">2026 – present</div>
-        <div class="title">Visiting Scholar</div>
-        <div class="sub">University of Illinois Urbana-Champaign, USA · Advisor: Prof. Alexander Lipka</div>
+        <div class="title">Visiting Scholar <span class="edu-inst">· University of Illinois Urbana-Champaign, USA · Advisor: Alexander Lipka</span></div>
       </div>
       <div class="side-item edu">
         <div class="year">2024 – present</div>
-        <div class="title">Ph.D. in Genetics and Plant Breeding</div>
-        <div class="sub">Federal University of Viçosa (UFV) · Advisor: Prof. Kaio Olimpio</div>
+        <div class="title">Ph.D. in Genetics and Plant Breeding <span class="edu-inst">· Federal University of Viçosa (UFV) · Advisor: Kaio Olimpio</span></div>
       </div>
       <div class="side-item edu">
         <div class="year">2022 – 2024</div>
-        <div class="title">M.Sc. in Genetics and Plant Breeding</div>
-        <div class="sub">Federal University of Viçosa (UFV) · Advisor: Prof. Maicon Nardino</div>
+        <div class="title">M.Sc. in Genetics and Plant Breeding <span class="edu-inst">· Federal University of Viçosa (UFV) · Advisor: Maicon Nardino</span></div>
       </div>
       <div class="side-item edu">
         <div class="year">2017 – 2020</div>
-        <div class="title">B.Sc. in Agronomic Engineering</div>
-        <div class="sub">Federal Institute of Tocantins (IFTO) · Advisor: Prof. Leonardo Correia</div>
+        <div class="title">B.Sc. in Agronomic Engineering <span class="edu-inst">· Federal Institute of Tocantins (IFTO) · Advisor: Leonardo Correia</span></div>
       </div>
 
 
@@ -392,6 +407,7 @@
         <div class="job-meta">Federal University of Viçosa · 2022 – 2024</div>
         <ul>
           <li>Modeled genetic and residual covariances in tropical wheat populations to improve selection accuracy.</li>
+          <li>Conducted wheat breeding field trials, from sowing and crop management to phenotyping of agronomic traits and harvest.</li>
         </ul>
       </div>
       <div class="job">
@@ -409,13 +425,6 @@
         </ul>
       </div>
       <div class="job">
-        <div class="job-title">Technical Consultant</div>
-        <div class="job-meta">SENAR (CNA System), Imperatriz, MA, Brazil · 2020 – 2021</div>
-        <ul>
-          <li>Provided technical assistance to 30 beef cattle farms in Maranhão, focused on productivity and animal health.</li>
-        </ul>
-      </div>
-      <div class="job">
         <div class="job-title">Undergraduate Research, Sorghum Breeding</div>
         <div class="job-meta">Embrapa Maize and Sorghum and IFTO · 2017 – 2020</div>
         <ul>
@@ -427,6 +436,10 @@
 </section>
 <section class="cv-sec">
       <h2>Publications</h2>
+      <div class="pub-item">
+        <div class="pub-title">From multi-environment trials to data-driven genotype selection in soybean</div>
+        <div class="pub-meta"><b>Sousa, J. M. A.</b> et al. · <i>Theoretical and Applied Genetics</i> (2026) · Submitted</div>
+      </div>
       <div class="pub-item">
         <div class="pub-title">Modeling genotype-by-environment interaction for variety recommendation in tropical wheat</div>
         <div class="pub-meta"><b>Sousa, J. M. A.</b> et al. · <i>Crop Science</i> (2026) · <a href="https://doi.org/10.1002/csc2.70309" target="_blank" rel="noopener">View article &#8599;</a></div>
@@ -502,34 +515,26 @@
       <div class="side-item">
         <div class="year">2026 – present</div>
         <div class="title">Mentee, Bayer University Mentoring Program (B4U)</div>
-        <div class="sub">One-on-one mentoring with a Bayer scientist</div>
+        <div class="sub">Mentor: Rafael Vieira, Bayer</div>
       </div>
-
 
 </section>
 <section class="cv-sec">
-  <h2>Working Genius</h2>
-  <p class="wg-intro">The Table Group's Working Genius assessment. My profile is <b>Loyal Finisher (ET | TE)</b>: I draw energy from seeing tasks through to completion and from supporting the people around me.</p>
-  <div class="wg-groups">
-    <div class="wg-group genius">
-      <div class="wg-group-title">Genius</div>
-      <div class="wg-group-sub">What energizes me</div>
-      <div class="wg-gear"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="46" y="0" width="8" height="18" rx="2"/><rect x="46" y="82" width="8" height="18" rx="2"/><rect x="0" y="46" width="18" height="8" rx="2"/><rect x="82" y="46" width="18" height="8" rx="2"/><rect x="46" y="0" width="8" height="18" rx="2" transform="rotate(45 50 50)"/><rect x="46" y="82" width="8" height="18" rx="2" transform="rotate(45 50 50)"/><rect x="0" y="46" width="18" height="8" rx="2" transform="rotate(45 50 50)"/><rect x="82" y="46" width="18" height="8" rx="2" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="33"/></g><circle cx="50" cy="50" r="23" fill="#fff"/><text x="50" y="59" text-anchor="middle" font-size="26" font-weight="700" font-family="sans-serif" fill="currentColor">T</text></svg><div><div class="wg-gear-name">Tenacity</div></div></div>
-      <div class="wg-gear"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="46" y="0" width="8" height="18" rx="2"/><rect x="46" y="82" width="8" height="18" rx="2"/><rect x="0" y="46" width="18" height="8" rx="2"/><rect x="82" y="46" width="18" height="8" rx="2"/><rect x="46" y="0" width="8" height="18" rx="2" transform="rotate(45 50 50)"/><rect x="46" y="82" width="8" height="18" rx="2" transform="rotate(45 50 50)"/><rect x="0" y="46" width="18" height="8" rx="2" transform="rotate(45 50 50)"/><rect x="82" y="46" width="18" height="8" rx="2" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="33"/></g><circle cx="50" cy="50" r="23" fill="#fff"/><text x="50" y="59" text-anchor="middle" font-size="26" font-weight="700" font-family="sans-serif" fill="currentColor">E</text></svg><div><div class="wg-gear-name">Enablement</div></div></div>
-    </div>
-    <div class="wg-group competency">
-      <div class="wg-group-title">Competency</div>
-      <div class="wg-group-sub">I do it well, but it does not energize me</div>
-      <div class="wg-gear"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="46" y="0" width="8" height="18" rx="2"/><rect x="46" y="82" width="8" height="18" rx="2"/><rect x="0" y="46" width="18" height="8" rx="2"/><rect x="82" y="46" width="18" height="8" rx="2"/><rect x="46" y="0" width="8" height="18" rx="2" transform="rotate(45 50 50)"/><rect x="46" y="82" width="8" height="18" rx="2" transform="rotate(45 50 50)"/><rect x="0" y="46" width="18" height="8" rx="2" transform="rotate(45 50 50)"/><rect x="82" y="46" width="18" height="8" rx="2" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="33"/></g><circle cx="50" cy="50" r="23" fill="#fff"/><text x="50" y="59" text-anchor="middle" font-size="26" font-weight="700" font-family="sans-serif" fill="currentColor">I</text></svg><div><div class="wg-gear-name">Invention</div></div></div>
-      <div class="wg-gear"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="46" y="0" width="8" height="18" rx="2"/><rect x="46" y="82" width="8" height="18" rx="2"/><rect x="0" y="46" width="18" height="8" rx="2"/><rect x="82" y="46" width="18" height="8" rx="2"/><rect x="46" y="0" width="8" height="18" rx="2" transform="rotate(45 50 50)"/><rect x="46" y="82" width="8" height="18" rx="2" transform="rotate(45 50 50)"/><rect x="0" y="46" width="18" height="8" rx="2" transform="rotate(45 50 50)"/><rect x="82" y="46" width="18" height="8" rx="2" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="33"/></g><circle cx="50" cy="50" r="23" fill="#fff"/><text x="50" y="59" text-anchor="middle" font-size="26" font-weight="700" font-family="sans-serif" fill="currentColor">G</text></svg><div><div class="wg-gear-name">Galvanizing</div></div></div>
-    </div>
-    <div class="wg-group frustration">
-      <div class="wg-group-title">Frustration</div>
-      <div class="wg-group-sub">What drains me</div>
-      <div class="wg-gear"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="46" y="0" width="8" height="18" rx="2"/><rect x="46" y="82" width="8" height="18" rx="2"/><rect x="0" y="46" width="18" height="8" rx="2"/><rect x="82" y="46" width="18" height="8" rx="2"/><rect x="46" y="0" width="8" height="18" rx="2" transform="rotate(45 50 50)"/><rect x="46" y="82" width="8" height="18" rx="2" transform="rotate(45 50 50)"/><rect x="0" y="46" width="18" height="8" rx="2" transform="rotate(45 50 50)"/><rect x="82" y="46" width="18" height="8" rx="2" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="33"/></g><circle cx="50" cy="50" r="23" fill="#fff"/><text x="50" y="59" text-anchor="middle" font-size="26" font-weight="700" font-family="sans-serif" fill="currentColor">W</text></svg><div><div class="wg-gear-name">Wonder</div></div></div>
-      <div class="wg-gear"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="46" y="0" width="8" height="18" rx="2"/><rect x="46" y="82" width="8" height="18" rx="2"/><rect x="0" y="46" width="18" height="8" rx="2"/><rect x="82" y="46" width="18" height="8" rx="2"/><rect x="46" y="0" width="8" height="18" rx="2" transform="rotate(45 50 50)"/><rect x="46" y="82" width="8" height="18" rx="2" transform="rotate(45 50 50)"/><rect x="0" y="46" width="18" height="8" rx="2" transform="rotate(45 50 50)"/><rect x="82" y="46" width="18" height="8" rx="2" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="33"/></g><circle cx="50" cy="50" r="23" fill="#fff"/><text x="50" y="59" text-anchor="middle" font-size="26" font-weight="700" font-family="sans-serif" fill="currentColor">D</text></svg><div><div class="wg-gear-name">Discernment</div></div></div>
-    </div>
-  </div>
+      <h2>References</h2>
+      <div class="refs">
+        <div class="ref">
+          <div class="ref-name">Kaio Olimpio G. Dias</div>
+          <div class="ref-role">Professor, Department of General Biology, Federal University of Viçosa</div>
+          <div class="ref-contact">kaio.o.dias@ufv.br</div>
+        </div>
+        <div class="ref">
+          <div class="ref-name">Alexander E. Lipka</div>
+          <div class="ref-role">Professor, Department of Crop Sciences, University of Illinois Urbana-Champaign</div>
+          <div class="ref-contact">alipka@illinois.edu</div>
+        </div>
+      </div>
+
+
 </section>
 </div>
 

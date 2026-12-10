@@ -9,7 +9,7 @@
   const fixed = canvas.dataset.mode === 'fixed';
   const wrap = canvas.parentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const WINE = 'rgb(139, 58, 42)', TEAL = 'rgb(11, 110, 87)', GREY = 'rgb(115, 105, 100)';
+  const WINE = 'rgb(47, 90, 138)', TEAL = 'rgb(47, 111, 143)', GREY = 'rgb(100, 110, 122)';
 
   let w = 0, h = 0, dpr = 1, dots = [], frags = [];
   let running = false, visible = false, last = 0;

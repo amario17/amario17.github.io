@@ -11,9 +11,9 @@
   const maps = document.querySelectorAll('.world-map');
   if (!maps.length || !window.d3 || !window.topojson) return;
 
-  const LAND = 'rgba(115, 105, 100, 0.32)';
-  const BRAZIL = 'rgba(139, 58, 42, 0.62)';
-  const USA = 'rgba(11, 110, 87, 0.62)';
+  const LAND = 'rgba(100, 110, 122, 0.32)';
+  const BRAZIL = 'rgba(47, 90, 138, 0.62)';
+  const USA = 'rgba(47, 111, 143, 0.62)';
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   fetch('/assets/data/countries-110m.json')

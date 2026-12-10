@@ -20,7 +20,7 @@
   const TURNS = 3.2;          // helix turns across the screen
   const TILT = -0.32;         // diagonal angle of the helix axis (radians)
   // Strand colours: the site's wine and teal; loose dots stay grey
-  const COLORS = ['rgb(139, 58, 42)', 'rgb(11, 110, 87)', 'rgb(115, 105, 100)'];
+  const COLORS = ['rgb(47, 90, 138)', 'rgb(47, 111, 143)', 'rgb(100, 110, 122)'];
 
   function hostRect() {
     return fixed ? { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight }
