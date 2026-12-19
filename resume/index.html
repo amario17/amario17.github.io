@@ -326,12 +326,12 @@
     .keep-block { break-inside: avoid; page-break-inside: avoid; }
     .cv { zoom: 0.92; }   /* print scale */
     /* Vertical rhythm: gaps scaled by SP so the content fills both pages evenly */
-    .cv h2 { margin-top: calc(0.8rem * 2.2); margin-bottom: calc(0.4rem * 2.2); }
-    .cv .job, .cv .pub-item { margin-bottom: calc(0.45rem * 2.2); }
-    .cv .side-item { margin-bottom: calc(0.3rem * 2.2); }
-    .cv .job ul { margin-top: calc(0.15rem * 2.2); }
-    .cv li { margin-bottom: calc(0.05rem * 2.2); }
-    .cv .wg-intro { margin-bottom: calc(0.7rem * 2.2); }
+    .cv h2 { margin-top: calc(0.8rem * 1.5); margin-bottom: calc(0.4rem * 1.5); }
+    .cv .job, .cv .pub-item { margin-bottom: calc(0.45rem * 1.5); }
+    .cv .side-item { margin-bottom: calc(0.3rem * 1.5); }
+    .cv .job ul { margin-top: calc(0.15rem * 1.5); }
+    .cv li { margin-bottom: calc(0.05rem * 1.5); }
+    .cv .wg-intro { margin-bottom: calc(0.7rem * 1.5); }
   }
 </style>
 </head>
@@ -359,14 +359,12 @@
 
 <section class="cv-sec">
       <h2>Profile</h2>
-      <p>Quantitative geneticist working on plant breeding with mixed models, genomic selection and genotype-by-environment interaction in <b>soybean</b>, <b>maize</b>, <b>wheat</b> and <b>sorghum</b>. I have experience in managing and analyzing large multi-environment datasets, combining molecular marker, phenotypic and environmental data to support selection, cultivar recommendation and the definition of target environments. My current research focuses on predicting genotype performance in untested and future environments and on quantifying the uncertainty of these predictions. I develop these methods in R and share them openly in qgtools, a collection of R functions for multi-environment analyses.</p>
+      <p>Quantitative geneticist working on plant breeding with mixed models, genomic selection and genotype-by-environment interaction in <b>soybean</b>, <b>maize</b>, <b>wheat</b> and <b>sorghum</b>. I have experience in managing and analyzing large multi-environment datasets, combining molecular markers, phenotypic and environmental data to inform selection decisions, cultivar recommendation and the definition of target environments. My current research focuses on predicting genotype performance in untested and future environments and on quantifying the uncertainty of these predictions, with methods developed in <code class="pkg">R</code> and shared openly in <code class="pkg">qgtools</code>.</p>
 
 </section>
 <section class="cv-sec">
       <h2>Core Skills</h2>
-      <div class="kw-list">
-        <span class="kw">Quantitative Genetics</span><span class="kw">Plant Breeding</span><span class="kw">Genomic Selection</span><span class="kw">Molecular Markers</span><span class="kw">Data Analysis</span><span class="kw">Statistical Computing in R</span><span class="kw">Results Interpretation</span><span class="kw">Strategic Thinking</span><span class="kw">Team Leadership</span><span class="kw">Communication</span>
-      </div>
+      <p>Quantitative genetics | plant breeding | genomic selection | molecular markers | data analysis | statistical computing in <code class="pkg">R</code> | results interpretation | strategic thinking | team leadership | communication</p>
 
 </section>
 <section class="cv-sec keep">
@@ -397,16 +395,17 @@
         <div class="job-meta">Idata, Federal University of Viçosa · 2024 – present</div>
         <ul>
           <li>Model genotype-by-environment interaction with mixed models and integrate environmental covariates into genomic prediction to predict genotypes in untested environments.</li>
-          <li>Lead a partnership project with GDM Seeds on continental-scale soybean data, combining phenotypic data and environmental covariates to support cultivar recommendation.</li>
-          <li>Develop and maintain <code class="pkg">qgtools</code>, an open-source collection of R functions for multi-environment trial and environmental covariate analyses, versioned on GitHub.</li>
-          <li>Propose a pipeline to estimate the reliability and error of predictions for untested environments, showing breeding programs which predictions they can trust.</li>
+          <li>Extended the GIS-FA approach with 83 environmental covariates to recommend tropical wheat varieties, raising predicted yield by 9.8% under rainfed and 13.4% under irrigated conditions over the best genotype chosen by factor analytic selection tools.</li>
+          <li>Lead a partnership project with GDM Seeds on soybean data from five breeding structures and more than 150 locations across Brazil, running genotype-by-environment interaction analyses with environmental covariates to define target populations of environments and inform cultivar recommendation.</li>
+          <li>Develop and maintain <code class="pkg">qgtools</code>, an open-source collection of 11 <code class="pkg">R</code> functions for multi-environment trial and environmental covariate analyses, versioned on GitHub.</li>
+          <li>Propose a pipeline to estimate the reliability and error of predictions for untested environments, validated across 95 environments of the G2F maize network, showing breeding programs which predictions they can trust.</li>
         </ul>
       </div>
       <div class="job">
         <div class="job-title">M.Sc. in Genetics and Plant Breeding</div>
         <div class="job-meta">Federal University of Viçosa · 2022 – 2024</div>
         <ul>
-          <li>Modeled genetic and residual covariances in tropical wheat populations to improve selection accuracy.</li>
+          <li>Modeled genetic and residual covariances across generations in tropical wheat populations, raising the F3-to-F4 selection correspondence from 0.6 to 0.8 over the simplest model and enabling early-generation selection.</li>
           <li>Conducted wheat breeding field trials, from sowing and crop management to phenotyping of agronomic traits and harvest.</li>
         </ul>
       </div>
@@ -421,7 +420,7 @@
         <div class="job-title">Farm Manager</div>
         <div class="job-meta">Fazenda Mundo Novo, Darcinópolis, TO, Brazil · 2021 – 2022</div>
         <ul>
-          <li>Managed maize and pasture production for livestock and led the field teams.</li>
+          <li>Started the farm operation and implemented an integrated crop–livestock system with maize and pasture, leading the field teams.</li>
         </ul>
       </div>
       <div class="job">
@@ -438,7 +437,7 @@
       <h2>Publications</h2>
       <div class="pub-item">
         <div class="pub-title">From multi-environment trials to data-driven genotype selection in soybean</div>
-        <div class="pub-meta"><b>Sousa, J. M. A.</b> et al. · <i>Theoretical and Applied Genetics</i> (2026) · Submitted</div>
+        <div class="pub-meta"><b>Sousa, J. M. A.</b> et al. · <i>Theoretical and Applied Genetics</i> (2026) · Under review</div>
       </div>
       <div class="pub-item">
         <div class="pub-title">Modeling genotype-by-environment interaction for variety recommendation in tropical wheat</div>
@@ -515,7 +514,7 @@
       <div class="side-item">
         <div class="year">2026 – present</div>
         <div class="title">Mentee, Bayer University Mentoring Program (B4U)</div>
-        <div class="sub">Mentor: Rafael Vieira, Bayer</div>
+        <div class="sub">Mentor: Rafael Vieira, Bayer · Focus on communication skills</div>
       </div>
 
 
